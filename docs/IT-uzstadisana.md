@@ -93,6 +93,9 @@ Visas komandas izpilda mapē `/opt/diktomed`.
 Pēc servera restarta sistēma palaižas pati (`restart: unless-stopped`).
 Žurnālos ir tikai identifikatori un skaitļi, nav pacientu datu.
 
+Aizmirsta parole: `sudo /opt/diktomed/reset-admin.sh <e-pasts>` iestata
+pagaidu paroli (pirmajā pieslēgšanās reizē jānomaina) un beidz visas lietotāja sesijas.
+
 ## 5. Rezerves kopijas
 
 `backup.sh` saglabā datubāzi un audio failus, sistēmai darbojoties:

@@ -52,7 +52,7 @@ wait_healthy() {
 
 # Files the bundle carries into the install directory (not data, not .env).
 BUNDLE_FILES="docker-compose.yml docker-compose.gpu.yml docker-compose.tls.yml Caddyfile .env.example
-  install.sh update.sh backup.sh restore.sh lib.sh bundle.env VERSION docs"
+  install.sh update.sh backup.sh restore.sh reset-admin.sh lib.sh bundle.env VERSION docs"
 
 copy_bundle_files() {
   local src=$1 dir=$2 f

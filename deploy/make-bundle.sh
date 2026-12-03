@@ -51,7 +51,7 @@ say "Saglabā attēlus"
 docker save "diktomed/migrate:$VERSION" "diktomed/web:$VERSION" "$WORKER" postgres:16-alpine caddy:2.8.4-alpine | gzip -1 >"$STAGE/images.tar.gz"
 
 cp docker-compose.yml docker-compose.gpu.yml docker-compose.tls.yml Caddyfile .env.example "$STAGE/"
-cp deploy/install.sh deploy/update.sh deploy/backup.sh deploy/restore.sh deploy/lib.sh "$STAGE/"
+cp deploy/install.sh deploy/update.sh deploy/backup.sh deploy/restore.sh deploy/reset-admin.sh deploy/lib.sh "$STAGE/"
 cp docs/IT-uzstadisana.md docs/IT-apraksts.md "$STAGE/docs/"
 printf '%s\n' "$VERSION" >"$STAGE/VERSION"
 cat >"$STAGE/bundle.env" <<EOT

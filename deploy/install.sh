@@ -3,6 +3,7 @@
 #   sudo ./install.sh [/opt/diktomed]
 # Answers can be given in advance (for scripted installs):
 #   DIKTOMED_ORG, DIKTOMED_ADMIN_EMAIL, DIKTOMED_HOST (empty = no HTTPS yet)
+#   DIKTOMED_PROJECT (default diktomed; another name for a test install)
 set -euo pipefail
 SRC=$(cd "$(dirname "$0")" && pwd)
 . "$SRC/lib.sh"
@@ -61,6 +62,9 @@ ADMIN_PASSWORD=$(random_secret 16)
 ENV="$DIR/.env"
 (umask 077 && cp "$SRC/.env.example" "$ENV")
 set_env "$ENV" COMPOSE_FILE "$(compose_files "$BUNDLE_GPU" "$TLS")"
+# A separate name keeps a test install apart from another DiktoMed on the same
+# Docker (its own containers and data volumes): DIKTOMED_PROJECT=diktomedtest.
+set_env "$ENV" COMPOSE_PROJECT_NAME "${DIKTOMED_PROJECT:-diktomed}"
 set_env "$ENV" DIKTOMED_VERSION "$DIKTOMED_VERSION"
 set_env "$ENV" POSTGRES_PASSWORD "$(random_secret 40)"
 set_env "$ENV" SESSION_SECRET "$(random_secret 64)"
